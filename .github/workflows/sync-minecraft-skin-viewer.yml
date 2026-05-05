@@ -1,0 +1,41 @@
+name: sync minecraft-skin-viewer
+
+on:
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - id: sync
+        run: |
+          rm -rf vendor/minecraft-skin-viewer
+          mkdir -p vendor/minecraft-skin-viewer
+
+          npm pack minecraft-skin-viewer@latest
+          T=$(ls minecraft-skin-viewer-*.tgz)
+          tar -xzf $T
+
+          V=$(node -p "require('./package/package.json').version")
+          TS=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
+
+          mv package/* vendor/minecraft-skin-viewer/
+          rm -rf package $T
+
+          echo "Last synced at: $TS" > vendor/minecraft-skin-viewer/info.txt
+          echo "Version: $V" >> vendor/minecraft-skin-viewer/info.txt
+
+          echo "version=$V" >> $GITHUB_OUTPUT
+          echo "timestamp=$TS" >> $GITHUB_OUTPUT
+
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add vendor/minecraft-skin-viewer
+          git commit -m "✔ sync minecraft-skin-viewer v${{ steps.sync.outputs.version }} @ ${{ steps.sync.outputs.timestamp }}" || exit 0
+          git push
