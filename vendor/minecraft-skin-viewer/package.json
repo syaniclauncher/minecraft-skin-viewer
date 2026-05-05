@@ -1,0 +1,52 @@
+{
+  "name": "minecraft-skin-viewer",
+  "version": "0.0.21",
+  "description": "A Minecraft Skin Viewer with some extra features",
+  "type": "module",
+  "author": "james090500",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/minecraftcapes/minecraft-skin-viewer.git"
+  },
+  "files": [
+    "dist",
+    "index.d.ts"
+  ],
+  "module": "./dist/minecraft-skin-viewer.js",
+  "main": "./dist/minecraft-skin-viewer.cjs",
+  "typings": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./dist/minecraft-skin-viewer.js",
+      "require": "./dist/minecraft-skin-viewer.umd.cjs"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:preview": "vite --config vite-preview.config.js build",
+    "format": "npm run lint && npm run prettier",
+    "lint": "eslint ./src ./dev --fix",
+    "prettier": "prettier ./src ./dev --write"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.33.2",
+    "@eslint/js": "^10.0.1",
+    "@vitejs/plugin-vue": "^6.0.6",
+    "axios": "^1.15.2",
+    "bootstrap": "^5.3.8",
+    "eslint": "^10.2.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "eslint-plugin-vue": "^10.9.0",
+    "globals": "^17.5.0",
+    "prettier": "^3.8.3",
+    "vite": "^8.0.10",
+    "vite-plugin-eslint": "^1.8.1",
+    "vue": "^3.5.33"
+  },
+  "dependencies": {
+    "three": "^0.184.0"
+  }
+}
